@@ -40,7 +40,7 @@ dsh plugin add github:JinlongLiao/dsh-viaim
 
 ## 提供的能力
 
-授权后可用的 viaim MCP 工具带有 `mcp__viaim__` 前缀，用于读取录音、转写和已有 AI 摘要。插件不提供写入能力，也不自行保存凭据；OAuth 由 DSH 的 MCP 管理器和凭据服务管理。
+授权后可用的 viaim MCP 工具带有 `mcp__viaim__` 前缀，用于读取录音、转写和已有 AI 摘要。插件不提供写入能力，也不自行保存凭据；OAuth 由 DSH 的 MCP 管理器和凭据服务管理。授权使用 OAuth 动态客户端注册和 PKCE，scope 为 `records:read`；不配置静态 Token 或 `Authorization` 请求头。
 
 该包不需要构建步骤，除激活时由 DSH 注入的服务外没有运行时依赖。
 

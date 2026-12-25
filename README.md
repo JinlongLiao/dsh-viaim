@@ -40,7 +40,7 @@ The default endpoint is `https://yun.viaim.cn/center/mcp`. Changing the endpoint
 
 ## What it provides
 
-After authorization, the viaim MCP tools are available with the `mcp__viaim__` prefix. They read recordings, transcripts, and existing AI summaries. The plugin does not provide write operations and does not store credentials itself; DSH's MCP manager and credentials service handle OAuth.
+After authorization, the viaim MCP tools are available with the `mcp__viaim__` prefix. They read recordings, transcripts, and existing AI summaries. The plugin does not provide write operations and does not store credentials itself; DSH's MCP manager and credentials service handle OAuth. Authorization uses OAuth dynamic client registration and PKCE for the `records:read` scope; no static token or `Authorization` header is configured.
 
 The package contains no build step and no runtime dependencies beyond the DSH services it receives at activation.
 

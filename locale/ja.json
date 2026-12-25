@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "viaim",
+    "description": "会話の中で viaim の録音を検索し、文字起こしと既存の AI 要約を読めます。",
+    "detail": "docs/DETAIL.md"
+  }
+}

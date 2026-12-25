@@ -55,7 +55,7 @@ test('registers the production viaim MCP server with OAuth', () => {
     entry: {
       transport: 'streamable-http',
       url: 'https://yun.viaim.cn/center/mcp',
-      oauth: { credentialKey: 'mcp-client/viaim' },
+      oauth: { credentialKey: 'mcp-client/viaim', scope: 'records:read' },
       toolLoading: 'on-demand',
     },
   }])
@@ -75,15 +75,17 @@ test('accepts a test endpoint and eager tool loading from config', () => {
   assert.equal(registeredServers[0].entry.toolLoading, 'eager')
 })
 
-test('account copy covers every field in English and Chinese', () => {
+test('account copy covers every field in every shipped interface language', () => {
   const { ctx, accounts } = createContext()
   apply(ctx, {})
   const copy = accounts[0].copy
 
+  const languages = ['en', 'zh', 'ja', 'es', 'fr', 'de', 'ru', 'pt']
   const text = (value) => {
-    assert.equal(typeof value.en, 'string')
-    assert.equal(typeof value.zh, 'string')
-    assert.ok(value.en.length > 0 && value.zh.length > 0)
+    for (const language of languages) {
+      assert.equal(typeof value[language], 'string')
+      assert.ok(value[language].length > 0)
+    }
   }
 
   for (const field of ['title', 'connect']) text(copy[field])
