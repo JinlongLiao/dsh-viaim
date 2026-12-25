@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { existsSync, readFileSync } from 'node:fs'
 import test from 'node:test'
 import { apply, inject, name } from '../index.js'
 
@@ -90,6 +91,14 @@ test('registers the production viaim MCP server with OAuth', () => {
   assert.match(skills[0].content, /mcp__viaim__/)
   assert.doesNotMatch(skills[0].content, /^---/)
   assert.doesNotMatch(skills[0].content, /Kimi/)
+  assert.equal(skills[0].resourceBase.kind, 'directory')
+  assert.ok(skills[0].resourceBase.path.endsWith('/skills/viaim-records'))
+  for (const reference of ['references/parameters.md', 'references/pagination-and-errors.md', 'references/answer-rules.md']) {
+    assert.ok(existsSync(`${skills[0].resourceBase.path}/${reference}`), `missing ${reference}`)
+    assert.match(skills[0].content, new RegExp(reference.replaceAll('.', '\\.')))
+  }
+  const frontMatter = readFileSync(`${skills[0].resourceBase.path}/SKILL.md`, 'utf8')
+  assert.match(frontMatter, /^---\nname: viaim-records\n/)
 })
 
 test('accepts a test endpoint and eager tool loading from config', () => {

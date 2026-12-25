@@ -39,9 +39,12 @@ const GUIDANCE = 'Tools named `mcp__viaim__*` come from the viaim plugin. In use
 /** Builds one account string in every interface language DSH ships. */
 const text = (en, zh, ja, es, fr, de, ru, pt) => ({ en, zh, ja, es, fr, de, ru, pt })
 
+/** Absolute directory holding the skill entry and its on-demand references. */
+const SKILL_DIR = fileURLToPath(new URL('./skills/viaim-records', import.meta.url))
+
 /** Reads the packaged skill body without its front matter. */
 function readSkillBody() {
-  const source = readFileSync(fileURLToPath(new URL('./skills/viaim/SKILL.md', import.meta.url)), 'utf8')
+  const source = readFileSync(fileURLToPath(new URL('./skills/viaim-records/SKILL.md', import.meta.url)), 'utf8')
   return source.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').trim()
 }
 
@@ -194,6 +197,7 @@ export function apply(ctx, config = {}) {
         description: SKILL_DESCRIPTION,
         source: 'runtime',
         provider: PACKAGE_NAME,
+        resourceBase: { kind: 'directory', path: SKILL_DIR },
         content: readSkillBody(),
       }),
       'viaim: records skill',
