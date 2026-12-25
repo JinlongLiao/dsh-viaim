@@ -23,7 +23,7 @@ The server exposes eight read-only tools:
 
 Tool names in DSH start with `mcp__viaim__`. For example, `mcp__viaim__viaim_list_records` lists recent recordings. The exact tool set and parameters come from the server's live MCP tool list.
 
-List items include `record_id`, `title`, `record_time`, and `create_time`; updated lists also include `updated_at` and `server_time`. Reading a transcript with `include_record_metadata=true` can return the record type, fusion ranges, marks, sentence details, and a temporary `file_url` when the server provides them.
+List items include `record_id`, `title`, `record_time`, and `create_time`; updated lists also include `updated_at` and `server_time`. Reading a transcript can return a temporary `file_url` when available. With `include_record_metadata=true`, the response can also include the record type, fusion ranges, marks, and sentence details.
 
 The plugin also contributes the `viaim-records` skill. The agent can load it when a viaim task needs guidance on tool choice, time ranges, or cursors; it does not replace the server's live tool schemas.
 
@@ -41,7 +41,7 @@ See the [viaim privacy policy](https://h.viaim.cn/pages/webstatic/viaim-privacy.
 
 ## Limits
 
-- The plugin only reads existing recordings and summaries. It does not edit, delete, or create recordings, transcripts, or summaries.
+- The plugin only reads existing recordings, transcripts, and summaries. It does not edit, delete, or create them.
 - The connection requires OAuth dynamic client registration and a browser callback on the computer running DSH.
 - The default endpoint is `https://yun.viaim.cn/center/mcp`. Changing `url` makes the stored authorization no longer match the endpoint, so connect the account again.
 - Results come from the signed-in viaim account only. Empty results are shown as empty, not as an error.

@@ -27,7 +27,7 @@
 
 ### 记录与详情字段
 
-- 列表项包含 `record_id`、`title`、`record_time`（录音时间）；当前节点还返回 `create_time`（记录上云时间）。两者都为 Unix 毫秒，不要混用或推断缺失值。更新时间见 `updated_at`。
+- 列表项包含 `record_id`、`title`、`record_time`（录音时间）；新节点还会返回 `create_time`（记录上云时间），旧节点在滚动发布期间可能尚未提供。两者都为 Unix 毫秒，不要混用或推断缺失值。更新时间见 `updated_at`。
 - `viaim_get_record` 和 `viaim_get_summary` 使用真实 `record_id`，首次可省略 `offset`；续读时把上一成功页的 `next_offset` 作为整数 `offset`，`next_offset=-1` 表示结束。`found=false` 时不声称已取得正文。
 - 仅当 `viaim_get_record` 当前输入 Schema 声明且需要记录级信息时传 `include_record_metadata: true`。按实际返回读取：`record_type`（整条记录的类型）、`type_range`（融合录音每段的 `start_time`、`end_time`、可选 `record_type`）、`mark_list`（录音标记的 `start_time`、`end_time`）。这些是整条记录的信息，文本续页重复返回时只展示一次；只查这些信息时无需续读正文。
 - 详情在服务端启用文件地址或本次请求开启记录元数据时可能返回 `file_url`（临时原始音频或文件地址）；只在字段实际存在时引用，不自行拼接或承诺存在。

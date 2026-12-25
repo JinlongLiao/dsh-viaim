@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "viaim",
-    "description": "Retrouvez vos enregistrements viaim et lisez les transcriptions et les résumés IA existants dans les conversations.",
-    "detail": "docs/DETAIL.md"
+    "description": "Retrouvez vos enregistrements viaim et consultez les transcriptions et résumés d’IA existants dans vos conversations.",
+    "detail": "docs/DETAIL.fr.md"
   }
 }
