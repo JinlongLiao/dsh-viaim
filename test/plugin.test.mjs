@@ -1,0 +1,96 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { apply, inject, name } from '../index.js'
+
+function createContext() {
+  const registeredServers = []
+  const sections = []
+  const accounts = []
+
+  const ctx = {
+    mcpManager: {
+      register(serverName, entry) {
+        registeredServers.push({ serverName, entry })
+        return () => {}
+      },
+    },
+    systemPrompt: {
+      getSectionOrder(key) {
+        assert.equal(key, 'MCP_SERVERS')
+        return 100
+      },
+      section(section) {
+        sections.push(section)
+        return () => {}
+      },
+    },
+    inject(services, callback) {
+      assert.deepEqual(services, ['mcpAccounts'])
+      callback({
+        mcpAccounts: {
+          register(registration) {
+            accounts.push(registration)
+            return () => {}
+          },
+        },
+        effect(create, label) {
+          assert.equal(typeof label, 'string')
+          create()
+        },
+      })
+    },
+  }
+
+  return { ctx, registeredServers, sections, accounts }
+}
+
+test('registers the production viaim MCP server with OAuth', () => {
+  const { ctx, registeredServers, sections, accounts } = createContext()
+  apply(ctx, {})
+
+  assert.equal(name, 'viaim')
+  assert.deepEqual(inject, ['mcpManager', 'systemPrompt'])
+  assert.deepEqual(registeredServers, [{
+    serverName: 'viaim',
+    entry: {
+      transport: 'streamable-http',
+      url: 'https://yun.viaim.cn/center/mcp',
+      oauth: { credentialKey: 'mcp-client/viaim' },
+      toolLoading: 'on-demand',
+    },
+  }])
+  assert.equal(sections.length, 1)
+  assert.equal(sections[0].name, 'viaim')
+  assert.equal(sections[0].order, 100)
+  assert.match(sections[0].text, /mcp__viaim__/)
+  assert.equal(accounts.length, 1)
+  assert.equal(accounts[0].server, 'viaim')
+  assert.equal(accounts[0].packageName, 'dsh-viaim')
+})
+
+test('accepts a test endpoint and eager tool loading from config', () => {
+  const { ctx, registeredServers } = createContext()
+  apply(ctx, { url: '  https://api2-user-dev.viaim.cn/center/mcp  ', toolLoading: 'eager' })
+  assert.equal(registeredServers[0].entry.url, 'https://api2-user-dev.viaim.cn/center/mcp')
+  assert.equal(registeredServers[0].entry.toolLoading, 'eager')
+})
+
+test('account copy covers every field in English and Chinese', () => {
+  const { ctx, accounts } = createContext()
+  apply(ctx, {})
+  const copy = accounts[0].copy
+
+  const text = (value) => {
+    assert.equal(typeof value.en, 'string')
+    assert.equal(typeof value.zh, 'string')
+    assert.ok(value.en.length > 0 && value.zh.length > 0)
+  }
+
+  for (const field of ['title', 'connect']) text(copy[field])
+  for (const field of ['title', 'body']) text(copy.activation[field])
+  for (const field of ['disconnected', 'waitingBrowser', 'authorizing', 'connecting', 'connected', 'rejected', 'scope']) {
+    text(copy.detail[field])
+  }
+  for (const field of ['title', 'body']) text(copy.signOut[field])
+  for (const field of ['connected', 'signedOut']) text(copy.notice[field])
+})

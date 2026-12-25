@@ -1,0 +1,6 @@
+- insert:
+    - id: viaim
+      name: dsh-viaim
+      config:
+        url: https://yun.viaim.cn/center/mcp
+        toolLoading: on-demand
