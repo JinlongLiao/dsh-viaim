@@ -8,6 +8,9 @@
  * grants, and sign-out; this plugin never stores credentials itself.
  */
 
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+
 /** Plugin name shown in diagnostics. */
 export const name = 'viaim'
 
@@ -24,6 +27,10 @@ const DEFAULT_URL = 'https://yun.viaim.cn/center/mcp'
 /** npm package name used by the Plugins page to locate this bundle. */
 const PACKAGE_NAME = 'dsh-viaim'
 
+/** Skill name and routing description shown by DSH's skill catalog. */
+const SKILL_NAME = 'viaim-records'
+const SKILL_DESCRIPTION = '按关键词或创建时间查询 viaim 录音记录、会议转写、AI 摘要与最近更新，整理纪要和待办；明确的录音上下文中称记录为“文章”时也适用。不处理项目或空间管理。'
+
 /** Model-facing note that explains the source of the `mcp__viaim__*` tools. */
 const GUIDANCE = 'Tools named `mcp__viaim__*` come from the viaim plugin. In user-facing replies, call it the viaim plugin (viaim 插件 in Chinese), not MCP.'
   + ' These tools only read viaim recordings, transcripts, and existing AI summaries; they do not edit or delete anything.'
@@ -31,6 +38,12 @@ const GUIDANCE = 'Tools named `mcp__viaim__*` come from the viaim plugin. In use
 
 /** Builds one account string in every interface language DSH ships. */
 const text = (en, zh, ja, es, fr, de, ru, pt) => ({ en, zh, ja, es, fr, de, ru, pt })
+
+/** Reads the packaged skill body without its front matter. */
+function readSkillBody() {
+  const source = readFileSync(fileURLToPath(new URL('./skills/viaim/SKILL.md', import.meta.url)), 'utf8')
+  return source.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').trim()
+}
 
 /** Account section copy for every interface language DSH ships. */
 const COPY = {
@@ -170,6 +183,20 @@ export function apply(ctx, config = {}) {
     scope.effect(
       () => scope.mcpAccounts.register({ server: SERVER_NAME, packageName: PACKAGE_NAME, copy: COPY }),
       'viaim: Plugins page account',
+    )
+  })
+
+  // Skill loading is optional: headless profiles may not mount the skill registry.
+  ctx.inject(['skills'], (scope) => {
+    scope.effect(
+      () => scope.skills.register({
+        name: SKILL_NAME,
+        description: SKILL_DESCRIPTION,
+        source: 'runtime',
+        provider: PACKAGE_NAME,
+        content: readSkillBody(),
+      }),
+      'viaim: records skill',
     )
   })
 }

@@ -44,6 +44,8 @@ After authorization, the viaim MCP tools are available with the `mcp__viaim__` p
 
 The package contains no build step and no runtime dependencies beyond the DSH services it receives at activation.
 
+It also registers the `viaim-records` runtime skill, which carries the recording lookup, pagination, and answer-quality rules from the existing viaim skill. The skill is loaded on demand, so it adds only its routing description to the normal skill catalog. Profiles without the skill registry still load the plugin.
+
 ## Remove
 
 ```sh

@@ -44,6 +44,8 @@ dsh plugin add github:JinlongLiao/dsh-viaim
 
 该包不需要构建步骤，除激活时由 DSH 注入的服务外没有运行时依赖。
 
+插件同时注册 `viaim-records` 运行时 Skill，复用现有 viaim Skill 中的录音查询、分页和回答规范。Skill 按需加载，平时只把路由描述加入 Skill 目录；没有挂载 Skill 注册服务的 profile 仍可正常加载插件。
+
 ## 卸载
 
 ```sh

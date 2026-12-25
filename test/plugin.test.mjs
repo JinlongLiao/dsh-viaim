@@ -6,6 +6,7 @@ function createContext() {
   const registeredServers = []
   const sections = []
   const accounts = []
+  const skills = []
 
   const ctx = {
     mcpManager: {
@@ -25,27 +26,43 @@ function createContext() {
       },
     },
     inject(services, callback) {
-      assert.deepEqual(services, ['mcpAccounts'])
-      callback({
-        mcpAccounts: {
-          register(registration) {
-            accounts.push(registration)
-            return () => {}
+      if (services.length === 1 && services[0] === 'mcpAccounts') {
+        callback({
+          mcpAccounts: {
+            register(registration) {
+              accounts.push(registration)
+              return () => {}
+            },
           },
-        },
-        effect(create, label) {
-          assert.equal(typeof label, 'string')
-          create()
-        },
-      })
+          effect(create, label) {
+            assert.equal(typeof label, 'string')
+            create()
+          },
+        })
+      } else if (services.length === 1 && services[0] === 'skills') {
+        callback({
+          skills: {
+            register(skill) {
+              skills.push(skill)
+              return () => {}
+            },
+          },
+          effect(create, label) {
+            assert.equal(typeof label, 'string')
+            create()
+          },
+        })
+      } else {
+        assert.fail(`unexpected injected services: ${services.join(', ')}`)
+      }
     },
   }
 
-  return { ctx, registeredServers, sections, accounts }
+  return { ctx, registeredServers, sections, accounts, skills }
 }
 
 test('registers the production viaim MCP server with OAuth', () => {
-  const { ctx, registeredServers, sections, accounts } = createContext()
+  const { ctx, registeredServers, sections, accounts, skills } = createContext()
   apply(ctx, {})
 
   assert.equal(name, 'viaim')
@@ -66,6 +83,13 @@ test('registers the production viaim MCP server with OAuth', () => {
   assert.equal(accounts.length, 1)
   assert.equal(accounts[0].server, 'viaim')
   assert.equal(accounts[0].packageName, 'dsh-viaim')
+  assert.equal(skills.length, 1)
+  assert.equal(skills[0].name, 'viaim-records')
+  assert.equal(skills[0].provider, 'dsh-viaim')
+  assert.equal(skills[0].source, 'runtime')
+  assert.match(skills[0].content, /mcp__viaim__/)
+  assert.doesNotMatch(skills[0].content, /^---/)
+  assert.doesNotMatch(skills[0].content, /Kimi/)
 })
 
 test('accepts a test endpoint and eager tool loading from config', () => {
