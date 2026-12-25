@@ -7,7 +7,7 @@ description: 按关键词或创建时间查询 viaim 录音记录、会议转写
 
 使用本插件已连接的 viaim MCP 服务。工具名带 `mcp__viaim__` 前缀；实际工具集合、字段、类型和上限以当前 `tools/list` 与目标工具 `inputSchema` 为准。
 
-首次使用或授权过期时，引导用户在 DSH 的插件页打开 viaim 插件并连接 viaim 账号。不索取或保存密码、Cookie、Token，不改用测试域名绕过正式环境认证。
+首次使用或授权过期时，引导用户在 DSH 的插件页打开 viaim 插件并连接 viaim 账号。不索取或保存密码、Cookie、Token，只使用正式环境地址，不通过其他地址绕过认证。
 
 ## 场景路由
 

@@ -19,17 +19,7 @@ dsh plugin add github:JinlongLiao/dsh-viaim
 
 然后打开 **插件**，进入 **viaim**，点击 **连接 viaim**，按浏览器提示完成授权。
 
-如需先验证测试环境，请在单独的 profile 中安装，并在该 profile 中覆盖服务地址：
-
-```yaml
-- id: viaim
-  name: dsh-viaim
-  config:
-    url: https://api2-user-dev.viaim.cn/center/mcp
-    toolLoading: on-demand
-```
-
-默认地址为 `https://yun.viaim.cn/center/mcp`。切换地址后已有授权不再匹配，需要重新连接账号。
+正式服务地址为 `https://yun.viaim.cn/center/mcp`。修改 `url` 后已有授权不再匹配，需要重新连接账号。
 
 ## 配置
 

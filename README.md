@@ -19,17 +19,7 @@ dsh plugin add github:JinlongLiao/dsh-viaim
 
 Then open **Plugins**, select **viaim**, choose **Connect viaim**, and complete the browser authorization.
 
-To try the test environment instead, install the plugin into a separate profile and override the endpoint there:
-
-```yaml
-- id: viaim
-  name: dsh-viaim
-  config:
-    url: https://api2-user-dev.viaim.cn/center/mcp
-    toolLoading: on-demand
-```
-
-The default endpoint is `https://yun.viaim.cn/center/mcp`. Changing the endpoint makes an existing authorization unusable, so the account must be connected again.
+The production endpoint is `https://yun.viaim.cn/center/mcp`. Changing `url` makes an existing authorization unusable, so the account must be connected again.
 
 ## Configuration
 

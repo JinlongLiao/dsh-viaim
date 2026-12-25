@@ -101,10 +101,10 @@ test('registers the production viaim MCP server with OAuth', () => {
   assert.match(frontMatter, /^---\nname: viaim-records\n/)
 })
 
-test('accepts a test endpoint and eager tool loading from config', () => {
+test('accepts an endpoint override and eager tool loading from config', () => {
   const { ctx, registeredServers } = createContext()
-  apply(ctx, { url: '  https://api2-user-dev.viaim.cn/center/mcp  ', toolLoading: 'eager' })
-  assert.equal(registeredServers[0].entry.url, 'https://api2-user-dev.viaim.cn/center/mcp')
+  apply(ctx, { url: '  https://mcp.example.com/center/mcp  ', toolLoading: 'eager' })
+  assert.equal(registeredServers[0].entry.url, 'https://mcp.example.com/center/mcp')
   assert.equal(registeredServers[0].entry.toolLoading, 'eager')
 })
 
