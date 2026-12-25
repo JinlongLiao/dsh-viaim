@@ -6,7 +6,7 @@ A DeepSeek Harness (DSH) plugin for viaim recordings. It connects the official v
 
 ## Requirements
 
-- DeepSeek Harness `0.2.3-alpha.2` through `0.4.0-alpha.1` (tested on `0.2.3-alpha.2`, `0.2.3-alpha.4`, `0.3.0-alpha.1`, `0.3.0-rc.1`, `0.3.0-rc.4`, `0.3.0-rc.5`, and `0.4.0-alpha.1`).
+- DeepSeek Harness `0.2.3-alpha.2` or newer.
 - A viaim account with access to the viaim MCP service.
 
 ## Install

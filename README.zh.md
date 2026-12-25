@@ -6,7 +6,7 @@
 
 ## 环境要求
 
-- DeepSeek Harness `0.2.3-alpha.2` 至 `0.4.0-alpha.1`（已在 `0.2.3-alpha.2`、`0.2.3-alpha.4`、`0.3.0-alpha.1`、`0.3.0-rc.1`、`0.3.0-rc.4`、`0.3.0-rc.5`、`0.4.0-alpha.1` 验证）。
+- DeepSeek Harness `0.2.3-alpha.2` 及以上版本。
 - 可以访问 viaim MCP 服务的 viaim 账号。
 
 ## 安装

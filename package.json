@@ -1,6 +1,6 @@
 {
   "name": "dsh-viaim",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "viaim plugin: connect your viaim recordings to DeepSeek Harness through the shared MCP manager",
   "type": "module",
   "main": "index.js",
@@ -41,7 +41,7 @@
   ],
   "license": "MIT",
   "engines": {
-    "dsh": ">=0.2.3-alpha.2 <=0.4.0-alpha.1"
+    "dsh": ">=0.2.3-alpha.2"
   },
   "dsh": {
     "bundle": {
