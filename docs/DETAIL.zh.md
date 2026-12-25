@@ -10,17 +10,32 @@ DSH 将授权保存在凭据服务中。退出登录会删除 DSH 保存的授�
 
 ## 可以读取什么
 
-MCP 服务提供以下只读能力：
+MCP 服务提供八个只读工具：
 
-- 查询最近的 viaim 录音；
-- 按创建时间范围查询录音；
-- 查询最近更新的录音；
-- 读取单条录音的详情和转写；
-- 读取单条录音已有的 AI 摘要。
+- `viaim_list_records` — 查询最近的 viaim 录音；
+- `viaim_list_records_by_time` — 按创建时间范围查询录音；
+- `viaim_list_updated_records` — 查询最近更新的录音；
+- `viaim_get_record` — 读取单条录音的详情和转写；
+- `viaim_get_summary` — 读取单条录音已有的 AI 摘要；
+- `viaim_list_listening_records` — 查询聆听记录；
+- `viaim_list_fusion_records` — 查询融合录音；
+- `viaim_list_uploaded_records` — 查询上传的音视频记录和文件。
 
 DSH 中的工具名以 `mcp__viaim__` 开头，例如 `mcp__viaim__viaim_list_records` 用于查询最近录音。实际工具集合与参数以服务端当前返回的 MCP 工具列表为准。
 
 插件还会注册 `viaim-records` Skill。Agent 在需要选择查询方式、按时间范围查询或处理分页时可以按需加载它；它不替代服务端当前的 MCP 工具 schema。
+
+## 使用示例
+
+- 列出我最近的 viaim 录音，显示标题和录音时间。
+- 找出上周创建的 viaim 录音，按时间从早到晚排列。
+- 搜索关于项目复盘的录音，读取已有 AI 摘要，提炼关键结论。
+- 找到最近一次项目会议的录音，读取转写并整理纪要和待办，负责人、截止时间不明确就标注出来。
+- 查看最近更新的 viaim 录音，列出标题和更新时间。
+
+## 隐私
+
+参见 [viaim 隐私政策](https://h.viaim.cn/pages/webstatic/viaim-privacy.html)。
 
 ## 限制
 
