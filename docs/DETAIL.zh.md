@@ -23,6 +23,8 @@ MCP 服务提供八个只读工具：
 
 DSH 中的工具名以 `mcp__viaim__` 开头，例如 `mcp__viaim__viaim_list_records` 用于查询最近录音。实际工具集合与参数以服务端当前返回的 MCP 工具列表为准。
 
+列表项包含 `record_id`、`title`、`record_time` 和 `create_time`；更新列表还会返回 `updated_at` 与 `server_time`。使用 `include_record_metadata=true` 读取转写时，可能返回记录类型、融合分段、录音标记、句子信息，以及服务端提供的临时 `file_url`。
+
 插件还会注册 `viaim-records` Skill。Agent 在需要选择查询方式、按时间范围查询或处理分页时可以按需加载它；它不替代服务端当前的 MCP 工具 schema。
 
 ## 使用示例

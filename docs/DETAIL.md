@@ -23,6 +23,8 @@ The server exposes eight read-only tools:
 
 Tool names in DSH start with `mcp__viaim__`. For example, `mcp__viaim__viaim_list_records` lists recent recordings. The exact tool set and parameters come from the server's live MCP tool list.
 
+List items include `record_id`, `title`, `record_time`, and `create_time`; updated lists also include `updated_at` and `server_time`. Reading a transcript with `include_record_metadata=true` can return the record type, fusion ranges, marks, sentence details, and a temporary `file_url` when the server provides them.
+
 The plugin also contributes the `viaim-records` skill. The agent can load it when a viaim task needs guidance on tool choice, time ranges, or cursors; it does not replace the server's live tool schemas.
 
 ## Examples
