@@ -44,6 +44,10 @@ dsh plugin remove dsh-viaim
 
 如需同时清除已保存的授权，请先在插件详情页退出 viaim 账号。
 
+## 排障
+
+如果插件页显示 **暂时无法连接**，并且你之前在 DSH profile 中手工添加过名为 `viaim` 的 MCP 服务（例如使用 `mcp-remote` 且 `serverName: viaim` 的条目），请先停用或删除那条旧配置并重新加载。DSH 要求 MCP server name 唯一，本插件注册的名称是 `viaim`。
+
 ## 开发验证
 
 ```sh

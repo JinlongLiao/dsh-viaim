@@ -44,6 +44,10 @@ dsh plugin remove dsh-viaim
 
 Sign out of the viaim account in the plugin details first if you also want to remove the stored grant.
 
+## Troubleshooting
+
+If the plugin page shows **Temporarily unavailable** and you previously added a manual `viaim` MCP server (for example a `mcp-remote` entry with `serverName: viaim`), disable or remove that old server from your DSH profile and reload. DSH requires MCP server names to be unique, and this plugin registers the name `viaim`.
+
 ## Development
 
 ```sh
