@@ -21,7 +21,7 @@ MCP 服务提供八个只读工具：
 - `viaim_list_fusion_records` — 查询融合录音；
 - `viaim_list_uploaded_records` — 查询上传的音视频记录和文件。
 
-DSH 中的工具名以 `mcp__viaim__` 开头，例如 `mcp__viaim__viaim_list_records` 用于查询最近录音。实际工具集合与参数以服务端当前返回的 MCP 工具列表为准。
+DSH 中的工具名以 `mcp__viaim_records__` 开头，例如 `mcp__viaim_records__viaim_list_records` 用于查询最近录音。实际工具集合与参数以服务端当前返回的 MCP 工具列表为准。
 
 列表项包含 `record_id`、`title`、`record_time` 和 `create_time`；更新列表还会返回 `updated_at` 与 `server_time`。读取转写时，如果服务端提供，可能返回临时 `file_url`。传入 `include_record_metadata=true` 时，响应还可能包含记录类型、融合分段、录音标记和句子信息。
 

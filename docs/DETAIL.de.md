@@ -21,7 +21,7 @@ Der Server stellt acht schreibgeschützte Tools bereit:
 - `viaim_list_fusion_records` — Fusion-Aufnahmen auflisten;
 - `viaim_list_uploaded_records` — hochgeladene Audio-/Videoaufnahmen und Dateien auflisten.
 
-Die Toolnamen in DSH beginnen mit `mcp__viaim__`. Zum Beispiel listet `mcp__viaim__viaim_list_records` aktuelle Aufnahmen auf. Die genauen Tools und Parameter ergeben sich aus der aktuellen MCP-Tool-Liste des Servers.
+Die Toolnamen in DSH beginnen mit `mcp__viaim_records__`. Zum Beispiel listet `mcp__viaim_records__viaim_list_records` aktuelle Aufnahmen auf. Die genauen Tools und Parameter ergeben sich aus der aktuellen MCP-Tool-Liste des Servers.
 
 Listeneinträge enthalten `record_id`, `title`, `record_time` und `create_time`; Listen aktualisierter Einträge enthalten außerdem `updated_at` und `server_time`. Beim Lesen eines Transkripts kann eine temporäre `file_url` zurückgegeben werden, wenn sie verfügbar ist. Mit `include_record_metadata=true` können außerdem der Aufnahmetyp, Fusionsbereiche, Markierungen und Satzdetails enthalten sein.
 

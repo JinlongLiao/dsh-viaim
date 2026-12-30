@@ -21,7 +21,7 @@ DSH は認可を認証情報サービスに保存します。サインアウト�
 - `viaim_list_fusion_records` — 融合録音を一覧表示する
 - `viaim_list_uploaded_records` — アップロードされた音声・動画の録音とファイルを一覧表示する
 
-DSH でのツール名は `mcp__viaim__` で始まります。たとえば `mcp__viaim__viaim_list_records` は最近の録音を一覧表示します。実際のツールセットとパラメーターは、サーバーの最新の MCP ツール一覧に従います。
+DSH でのツール名は `mcp__viaim_records__` で始まります。たとえば `mcp__viaim_records__viaim_list_records` は最近の録音を一覧表示します。実際のツールセットとパラメーターは、サーバーの最新の MCP ツール一覧に従います。
 
 一覧項目には `record_id`、`title`、`record_time`、`create_time` が含まれます。更新一覧には `updated_at` と `server_time` も含まれます。文字起こしを読み取ると、利用可能な場合は一時的な `file_url` が返されることがあります。`include_record_metadata=true` を指定すると、録音の種類、融合区間、マーク、文の詳細も返されることがあります。
 

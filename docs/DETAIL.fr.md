@@ -21,7 +21,7 @@ Le serveur expose huit outils en lecture seule :
 - `viaim_list_fusion_records` — lister les enregistrements fusion ;
 - `viaim_list_uploaded_records` — lister les enregistrements audio/vidéo et fichiers importés.
 
-Les noms des outils dans DSH commencent par `mcp__viaim__`. Par exemple, `mcp__viaim__viaim_list_records` liste les enregistrements récents. La liste exacte des outils et des paramètres provient de la liste d’outils MCP actuelle du serveur.
+Les noms des outils dans DSH commencent par `mcp__viaim_records__`. Par exemple, `mcp__viaim_records__viaim_list_records` liste les enregistrements récents. La liste exacte des outils et des paramètres provient de la liste d’outils MCP actuelle du serveur.
 
 Les éléments de liste incluent `record_id`, `title`, `record_time` et `create_time` ; les listes de mises à jour incluent aussi `updated_at` et `server_time`. La lecture d’une transcription peut renvoyer un `file_url` temporaire lorsqu’il est disponible. Avec `include_record_metadata=true`, la réponse peut aussi inclure le type d’enregistrement, les plages de fusion, les marques et les détails des phrases.
 

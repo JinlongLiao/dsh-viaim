@@ -21,7 +21,7 @@ The server exposes eight read-only tools:
 - `viaim_list_fusion_records` — list fusion recordings;
 - `viaim_list_uploaded_records` — list uploaded audio/video recordings and files.
 
-Tool names in DSH start with `mcp__viaim__`. For example, `mcp__viaim__viaim_list_records` lists recent recordings. The exact tool set and parameters come from the server's live MCP tool list.
+Tool names in DSH start with `mcp__viaim_records__`. For example, `mcp__viaim_records__viaim_list_records` lists recent recordings. The exact tool set and parameters come from the server's live MCP tool list.
 
 List items include `record_id`, `title`, `record_time`, and `create_time`; updated lists also include `updated_at` and `server_time`. Reading a transcript can return a temporary `file_url` when available. With `include_record_metadata=true`, the response can also include the record type, fusion ranges, marks, and sentence details.
 

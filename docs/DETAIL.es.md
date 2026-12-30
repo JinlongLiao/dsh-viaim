@@ -21,7 +21,7 @@ El servidor expone ocho herramientas de solo lectura:
 - `viaim_list_fusion_records` — mostrar grabaciones de fusión;
 - `viaim_list_uploaded_records` — mostrar grabaciones de audio/vídeo y archivos subidos.
 
-Los nombres de las herramientas en DSH empiezan por `mcp__viaim__`. Por ejemplo, `mcp__viaim__viaim_list_records` muestra las grabaciones recientes. El conjunto exacto de herramientas y parámetros procede de la lista de herramientas MCP actual del servidor.
+Los nombres de las herramientas en DSH empiezan por `mcp__viaim_records__`. Por ejemplo, `mcp__viaim_records__viaim_list_records` muestra las grabaciones recientes. El conjunto exacto de herramientas y parámetros procede de la lista de herramientas MCP actual del servidor.
 
 Los elementos de lista incluyen `record_id`, `title`, `record_time` y `create_time`; las listas de actualizaciones también incluyen `updated_at` y `server_time`. Al leer una transcripción puede devolverse un `file_url` temporal cuando está disponible. Con `include_record_metadata=true`, la respuesta también puede incluir el tipo de grabación, los intervalos de fusión, las marcas y los detalles de las frases.
 

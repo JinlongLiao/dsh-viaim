@@ -30,7 +30,7 @@ dsh plugin add github:JinlongLiao/dsh-viaim
 
 ## 提供的能力
 
-授权后可用的 viaim MCP 工具带有 `mcp__viaim__` 前缀。服务当前提供八个只读工具，覆盖最近录音、时间范围、最近更新、详情、摘要，以及聆听、融合、上传三个专用列表。插件不提供写入能力，也不自行保存凭据；OAuth 由 DSH 的 MCP 管理器和凭据服务管理。授权使用 OAuth 动态客户端注册和 PKCE，scope 为 `records:read`；不配置静态 Token 或 `Authorization` 请求头。
+授权后可用的 viaim MCP 工具带有 `mcp__viaim_records__` 前缀。服务当前提供八个只读工具，覆盖最近录音、时间范围、最近更新、详情、摘要，以及聆听、融合、上传三个专用列表。插件不提供写入能力，也不自行保存凭据；OAuth 由 DSH 的 MCP 管理器和凭据服务管理。授权使用 OAuth 动态客户端注册和 PKCE，scope 为 `records:read`；不配置静态 Token 或 `Authorization` 请求头。
 
 该包不需要构建步骤，除激活时由 DSH 注入的服务外没有运行时依赖。
 
@@ -46,7 +46,7 @@ dsh plugin remove dsh-viaim
 
 ## 排障
 
-如果插件页显示 **暂时无法连接**，并且你之前在 DSH profile 中手工添加过名为 `viaim` 的 MCP 服务（例如使用 `mcp-remote` 且 `serverName: viaim` 的条目），请先停用或删除那条旧配置并重新加载。DSH 要求 MCP server name 唯一，本插件注册的名称是 `viaim`。
+插件注册的 MCP server 名称是 `viaim_records`，旧的 `serverName: viaim` 手工配置不会与它冲突。如果还有其他服务也使用了 `viaim_records`，请停用那条重复配置并重新加载 DSH；server name 必须唯一。
 
 ## 开发验证
 

@@ -30,7 +30,7 @@ The production endpoint is `https://yun.viaim.cn/center/mcp`. Changing `url` mak
 
 ## What it provides
 
-After authorization, the viaim MCP tools are available with the `mcp__viaim__` prefix. The server currently exposes eight read-only tools covering recent recordings, time ranges, updates, details, summaries, and dedicated listening, fusion, and uploaded-record lists. The plugin does not provide write operations and does not store credentials itself; DSH's MCP manager and credentials service handle OAuth. Authorization uses OAuth dynamic client registration and PKCE for the `records:read` scope; no static token or `Authorization` header is configured.
+After authorization, the viaim MCP tools are available with the `mcp__viaim_records__` prefix. The server currently exposes eight read-only tools covering recent recordings, time ranges, updates, details, summaries, and dedicated listening, fusion, and uploaded-record lists. The plugin does not provide write operations and does not store credentials itself; DSH's MCP manager and credentials service handle OAuth. Authorization uses OAuth dynamic client registration and PKCE for the `records:read` scope; no static token or `Authorization` header is configured.
 
 The package contains no build step and no runtime dependencies beyond the DSH services it receives at activation.
 
@@ -46,7 +46,7 @@ Sign out of the viaim account in the plugin details first if you also want to re
 
 ## Troubleshooting
 
-If the plugin page shows **Temporarily unavailable** and you previously added a manual `viaim` MCP server (for example a `mcp-remote` entry with `serverName: viaim`), disable or remove that old server from your DSH profile and reload. DSH requires MCP server names to be unique, and this plugin registers the name `viaim`.
+The plugin registers its MCP server as `viaim_records`, so older manual `viaim` entries do not block it. If another MCP server also uses the name `viaim_records`, disable that duplicate and reload DSH; server names must be unique.
 
 ## Development
 

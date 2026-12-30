@@ -18,7 +18,7 @@ export const name = 'viaim'
 export const inject = ['mcpManager', 'systemPrompt']
 
 /** Fixed server namespace and credential record key, shared across reinstalls. */
-const SERVER_NAME = 'viaim'
+const SERVER_NAME = 'viaim_records'
 const CREDENTIAL_KEY = 'mcp-client/viaim'
 
 /** Production endpoint of the viaim MCP server. */
@@ -31,10 +31,10 @@ const PACKAGE_NAME = 'dsh-viaim'
 const SKILL_NAME = 'viaim-records'
 const SKILL_DESCRIPTION = '按关键词或创建时间查询 viaim 录音记录、会议转写、AI 摘要与最近更新，整理纪要和待办；明确的录音上下文中称记录为“文章”时也适用。不处理项目或空间管理。'
 
-/** Model-facing note that explains the source of the `mcp__viaim__*` tools. */
-const GUIDANCE = 'Tools named `mcp__viaim__*` come from the viaim plugin. In user-facing replies, call it the viaim plugin (viaim 插件 in Chinese), not MCP.'
+/** Model-facing note that explains the source of the `mcp__viaim_records__*` tools. */
+const GUIDANCE = 'Tools named `mcp__viaim_records__*` come from the viaim plugin. In user-facing replies, call it the viaim plugin (viaim 插件 in Chinese), not MCP.'
   + ' These tools only read viaim recordings, transcripts, and existing AI summaries; they do not edit or delete anything.'
-  + ' If no `mcp__viaim__*` tool appears in your tool list, viaim is not connected yet; ask the user to connect it on the viaim plugin page in Plugins.'
+  + ' If no `mcp__viaim_records__*` tool appears in your tool list, viaim is not connected yet; ask the user to connect it on the viaim plugin page in Plugins.'
 
 /** Builds one account string in every interface language DSH ships. */
 const text = (en, zh, ja, es, fr, de, ru, pt) => ({ en, zh, ja, es, fr, de, ru, pt })

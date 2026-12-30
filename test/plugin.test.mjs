@@ -69,7 +69,7 @@ test('registers the production viaim MCP server with OAuth', () => {
   assert.equal(name, 'viaim')
   assert.deepEqual(inject, ['mcpManager', 'systemPrompt'])
   assert.deepEqual(registeredServers, [{
-    serverName: 'viaim',
+    serverName: 'viaim_records',
     entry: {
       transport: 'streamable-http',
       url: 'https://yun.viaim.cn/center/mcp',
@@ -78,17 +78,17 @@ test('registers the production viaim MCP server with OAuth', () => {
     },
   }])
   assert.equal(sections.length, 1)
-  assert.equal(sections[0].name, 'viaim')
+  assert.equal(sections[0].name, 'viaim_records')
   assert.equal(sections[0].order, 100)
-  assert.match(sections[0].text, /mcp__viaim__/)
+  assert.match(sections[0].text, /mcp__viaim_records__/)
   assert.equal(accounts.length, 1)
-  assert.equal(accounts[0].server, 'viaim')
+  assert.equal(accounts[0].server, 'viaim_records')
   assert.equal(accounts[0].packageName, 'dsh-viaim')
   assert.equal(skills.length, 1)
   assert.equal(skills[0].name, 'viaim-records')
   assert.equal(skills[0].provider, 'dsh-viaim')
   assert.equal(skills[0].source, 'runtime')
-  assert.match(skills[0].content, /mcp__viaim__/)
+  assert.match(skills[0].content, /mcp__viaim_records__/)
   assert.doesNotMatch(skills[0].content, /^---/)
   assert.doesNotMatch(skills[0].content, /Kimi/)
   assert.equal(skills[0].resourceBase.kind, 'directory')
